@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>García Casado Security Research | Adrián García Casado (@adri22235)</title>
+  <meta name="description" content="Laboratorio de investigación de seguridad independiente y divulgación coordinada de vulnerabilidades por Adrián García Casado (García Casado Security Research).">
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --card-bg: #121820;
+      --border: #222e3e;
+      --accent: #00ff9d;
+      --accent-dim: rgba(0, 255, 157, 0.15);
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .org-title {
+      font-size: 1.1rem;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .contact-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+      transition: opacity 0.2s;
+    }
+
+    .contact-links a:hover {
+      opacity: 0.8;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "##";
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .card-date {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      color: var(--text-muted);
+    }
+
+    .policy-box {
+      background: rgba(0, 255, 157, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Verified Vulnerability Research Entity</span>
+      <div class="org-title">García Casado Security Research</div>
+      <h1>Adrián García Casado</h1>
+      <p class="subtitle">Investigador de Ciberseguridad & Análisis de Vulnerabilidades de Software</p>
+      
+      <div class="contact-links">
+        <a href="https://github.com/adri22235" target="_blank" rel="noopener">GitHub: @adri22235</a>
+        <a href="https://adri22235.github.io" target="_blank" rel="noopener">Web: adri22235.github.io</a>
+        <a href="#disclosure">Política CVD (ISO 29147)</a>
+        <a href="#research">Líneas de Investigación</a>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2>Entidad & Enfoque de Investigación</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">
+        <strong>García Casado Security Research</strong> es una iniciativa técnica independiente dirigida por Adrián García Casado (<a href="https://github.com/adri22235" style="color: var(--accent); text-decoration: none;">@adri22235</a>) orientada a la auditoría estática y dinámica de software, diagnóstico de causa raíz (RCA - Root Cause Analysis) y análisis de mitigaciones en código abierto.
+      </p>
+      <p style="color: var(--text-muted);">
+        El objetivo principal es identificar fallos arquitectónicos y de gestión de memoria antes de que puedan ser aprovechados en entornos de producción, facilitando a los mantenedores y proveedores parches de seguridad y verificaciones defensivas.
+      </p>
+    </section>
+
+    <section id="research">
+      <h2>Áreas Técnicas & Auditoría</h2>
+      
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Seguridad de Memoria y Bajo Nivel (C/C++ & Binarios)</span>
+          <span class="card-date">Activo · 2026</span>
+        </div>
+        <p class="card-desc">
+          Investigación de patrones de degradación de memoria: Use-After-Free, Off-by-one y Buffer Overflows. Evaluación de defensas del compilador (Stack Canaries, ASLR, SafeStack) y validación de parches con AddressSanitizer (ASan).
+        </p>
+        <div class="tags">
+          <span class="tag">Memory Safety</span>
+          <span class="tag">Root Cause Analysis</span>
+          <span class="tag">C/C++</span>
+          <span class="tag">Defensive Verification</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Control de Acceso y Modelado de Reglas Cloud</span>
+          <span class="card-date">Activo · 2026</span>
+        </div>
+        <p class="card-desc">
+          Auditoría de políticas de autorización en APIs y servicios Cloud/NoSQL. Detección de brechas en validación de identidad (RBAC bypass) y endurecimiento de reglas declarativas de seguridad.
+        </p>
+        <div class="tags">
+          <span class="tag">Access Control</span>
+          <span class="tag">Authorization Bypass</span>
+          <span class="tag">Cloud Security</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="disclosure">
+      <h2>Política de Divulgación Coordinada (CVD)</h2>
+      <div class="policy-box">
+        <p>
+          Nos regimos estrictamente bajo el estándar <strong>Coordinated Vulnerability Disclosure (ISO/IEC 29147)</strong>. No se publica ningún análisis que comprometa la seguridad de terceros hasta que la entidad responsable haya lanzado la actualización de seguridad o transcurrido el periodo coordinado de 90 días con los equipos de respuesta ante incidentes (CSIRT/CERT).
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Adrián García Casado · García Casado Security Research · <a href="https://github.com/adri22235" style="color: inherit;">github.com/adri22235</a></p>
+    </footer>
+  </div>
+</body>
+</html>
