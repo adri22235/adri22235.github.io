@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>García Casado Security Research | Adrián García Casado (@adri22235)</title>
-  <meta name="description" content="Laboratorio de investigación de seguridad independiente y divulgación coordinada de vulnerabilidades por Adrián García Casado (García Casado Security Research).">
+  <meta name="description" content="Laboratorio de investigación de seguridad independiente, ingeniería inversa de sistemas y divulgación coordinada de vulnerabilidades por Adrián García Casado (García Casado Security Research).">
+  <link rel="canonical" href="https://adri22235.github.io/">
+  <meta property="og:title" content="García Casado Security Research (@adri22235)">
+  <meta property="og:description" content="Investigación de seguridad, ingeniería inversa PS4/ARM/x86_64 y proyectos open source como MenyooSP-PS4.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adri22235.github.io/">
   <style>
     :root {
       --bg: #0a0e14;
@@ -94,6 +99,53 @@
 
     .contact-links a:hover {
       opacity: 0.8;
+    }
+
+    :where(a:any-link):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .card-actions a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+      padding-block: 0.2rem;
+    }
+
+    .card-actions a:hover {
+      opacity: 0.85;
+    }
+
+    .card-featured {
+      border-color: rgba(0, 255, 157, 0.45);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .mb-1 {
+      margin-bottom: 1rem;
+    }
+
+    .inline-accent-link {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-link {
+      color: inherit;
     }
 
     section {
@@ -189,35 +241,66 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge">Verified Vulnerability Research Entity</span>
+      <span class="badge" lang="en">Verified Vulnerability Research Entity</span>
       <div class="org-title">García Casado Security Research</div>
       <h1>Adrián García Casado</h1>
-      <p class="subtitle">Investigador de Ciberseguridad & Análisis de Vulnerabilidades de Software</p>
+      <p class="subtitle">Investigador de Ciberseguridad &amp; Análisis de Vulnerabilidades de Software</p>
       
-      <div class="contact-links">
-        <a href="https://github.com/adri22235" target="_blank" rel="noopener">GitHub: @adri22235</a>
-        <a href="https://adri22235.github.io" target="_blank" rel="noopener">Web: adri22235.github.io</a>
-        <a href="#disclosure">Política CVD (ISO 29147)</a>
-        <a href="#research">Líneas de Investigación</a>
-      </div>
+      <nav aria-label="Navegación principal">
+        <div class="contact-links">
+          <a href="https://github.com/adri22235" target="_blank" rel="noopener">GitHub: @adri22235</a>
+          <a href="https://adri22235.github.io" target="_blank" rel="noopener">Web: adri22235.github.io</a>
+          <a href="#projects">Proyectos Open Source</a>
+          <a href="#disclosure">Política CVD (ISO 29147)</a>
+          <a href="#research">Líneas de Investigación</a>
+        </div>
+      </nav>
     </header>
 
+    <main>
     <section id="about">
-      <h2>Entidad & Enfoque de Investigación</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">
-        <strong>García Casado Security Research</strong> es una iniciativa técnica independiente dirigida por Adrián García Casado (<a href="https://github.com/adri22235" style="color: var(--accent); text-decoration: none;">@adri22235</a>) orientada a la auditoría estática y dinámica de software, diagnóstico de causa raíz (RCA - Root Cause Analysis) y análisis de mitigaciones en código abierto.
+      <h2>Entidad &amp; Enfoque de Investigación</h2>
+      <p class="text-muted mb-1">
+        <strong>García Casado Security Research</strong> es una iniciativa técnica independiente dirigida por Adrián García Casado (<a href="https://github.com/adri22235" class="inline-accent-link">@adri22235</a>) orientada a la auditoría estática y dinámica de software, diagnóstico de causa raíz (RCA - Root Cause Analysis) y análisis de mitigaciones en código abierto.
       </p>
-      <p style="color: var(--text-muted);">
+      <p class="text-muted">
         El objetivo principal es identificar fallos arquitectónicos y de gestión de memoria antes de que puedan ser aprovechados en entornos de producción, facilitando a los mantenedores y proveedores parches de seguridad y verificaciones defensivas.
       </p>
     </section>
 
-    <section id="research">
-      <h2>Áreas Técnicas & Auditoría</h2>
-      
-      <div class="card">
+    <section id="projects">
+      <h2>Proyectos &amp; Puertos Open Source</h2>
+
+      <article class="card card-featured">
         <div class="card-header">
-          <span class="card-title">Seguridad de Memoria y Bajo Nivel (C/C++ & Binarios)</span>
+          <h3 class="card-title">MenyooSP-PS4 — GTA V (CUSA00411 v1.57) Native GoldHEN PRX Port</h3>
+          <span class="card-date">Publicado · v1.0.0 · 2026</span>
+        </div>
+        <p class="card-desc">
+          Port completo de C++17 (<span lang="en">MAFINS/MenyooSP</span>) a plugin nativo FSELF de PlayStation 4 (<code>menyoosp_ps4.prx</code>) compilado con OpenOrbis y GoldHEN Plugins SDK para GTA V <code>CUSA00411</code> (1.57). Incluye emulación cooperativa de fibras ScriptHookV sobre <code>sceKernelMmap</code>, resolución de nativas 1.57, dereferencia de punteros en <code>CVehiclePool</code> y parcheo en caliente de bytecode <code>.ysc</code> (<code>shop_controller</code> / <code>carmod_shop</code>) para vehículos Online en Modo Historia.
+        </p>
+        <div class="card-actions">
+          <a href="https://adri22235.github.io/MenyooSP-PS4/" target="_blank" rel="noopener">Web del proyecto: MenyooSP-PS4</a>
+          <a href="https://github.com/adri22235/MenyooSP-PS4" target="_blank" rel="noopener">Repositorio: github.com/adri22235/MenyooSP-PS4</a>
+          <a href="https://github.com/adri22235/MenyooSP-PS4/releases/tag/v1.0.0" target="_blank" rel="noopener">Descargar Release v1.0.0 (menyoosp_ps4.prx)</a>
+        </div>
+        <div class="tags">
+          <span class="tag">PS4 Homebrew</span>
+          <span class="tag">GoldHEN PRX</span>
+          <span class="tag">GTA V 1.57</span>
+          <span class="tag">C++17 / OpenOrbis</span>
+          <span class="tag">Reverse Engineering</span>
+          <span class="tag">GPL-3.0</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="research">
+      <h2>Áreas Técnicas &amp; Auditoría</h2>
+      
+      <article class="card">
+        <div class="card-header">
+          <h3 class="card-title">Seguridad de Memoria y Bajo Nivel (C/C++ &amp; Binarios)</h3>
           <span class="card-date">Activo · 2026</span>
         </div>
         <p class="card-desc">
@@ -229,11 +312,11 @@
           <span class="tag">C/C++</span>
           <span class="tag">Defensive Verification</span>
         </div>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <div class="card-header">
-          <span class="card-title">Control de Acceso y Modelado de Reglas Cloud</span>
+          <h3 class="card-title">Control de Acceso y Modelado de Reglas Cloud</h3>
           <span class="card-date">Activo · 2026</span>
         </div>
         <p class="card-desc">
@@ -244,7 +327,7 @@
           <span class="tag">Authorization Bypass</span>
           <span class="tag">Cloud Security</span>
         </div>
-      </div>
+      </article>
     </section>
 
     <section id="disclosure">
@@ -255,9 +338,10 @@
         </p>
       </div>
     </section>
+    </main>
 
     <footer>
-      <p>© 2026 Adrián García Casado · García Casado Security Research · <a href="https://github.com/adri22235" style="color: inherit;">github.com/adri22235</a></p>
+      <p>© 2026 Adrián García Casado · García Casado Security Research · <a href="https://github.com/adri22235" class="footer-link">github.com/adri22235</a></p>
     </footer>
   </div>
 </body>
